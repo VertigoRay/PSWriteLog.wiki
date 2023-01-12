@@ -1,6 +1,6 @@
 Before you do anything, [install *PSWriteLog*](https://www.powershellgallery.com/packages/PSWriteLog).
 
-# Quick Start w Requires
+# Quick Start with Requires
 
 Create a new script, mine will be called `foo.ps1` and will contain the following lines:
 
@@ -24,7 +24,7 @@ If you open that file, you can see that the log appears in [CMTrace](https://lea
 <![LOG[Info: Hello World!]LOG]!><time="22:32:05.575-360" date="01-05-2023" component="foo.ps1 {}" context="TEST\VertigoRay" type="6" thread="15" file="foo.ps1:2">
 ```
 
-# Quick Start w Import-Module
+# Quick Start with Import-Module
 
 Create a new script, mine will be called `foo.ps1` and will contain the following lines:
 
@@ -35,7 +35,9 @@ if (Get-Module 'PSWriteLog' -ListAvailable) {
 Write-Host 'Hello World!'
 ```
 
-Unlike the [previous example](#quick-start-w-requires), this one ensures there are no errors if you share your script with someone that doesn't have *PSWriteLog* installed:
+Unlike the [previous example](#quick-start-w-requires), this one ensures there are no errors if you share your script with someone that doesn't have *PSWriteLog* installed.
+**Doesn't that make it better?**
+It depends, decisions like that are best left to the developer and his/her understanding of the final implementation of the code.
 
 > ℹ: You'll notice that the `Hello World!` message did output to the console as expected.
 
