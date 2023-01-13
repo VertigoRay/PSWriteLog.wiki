@@ -69,7 +69,7 @@ We've proxied this function and added a call to `Write-Log`, if the conditions a
 | Condition | Writes to Console | Writes to Log |
 | :------ | :------: | :------: |
 | `$true` *# Default* | ✅ | |
-| `$env:PSWriteLogInformationLog -as [bool]` | | ✅ |
+| `$env:PSWriteLogOutputLog -as [bool]` | | ✅ |
 | `$env:PSWriteLogDisableLogging -as [bool]` | | ❌ [**][] |
 
 > ℹ: Unlike the other `Write-*` cmdlets that don't have a *preference variable*, `Write-Output` has to be explicitely enabled for logging.
@@ -83,7 +83,7 @@ We've proxied this function and added a call to `Write-Log`, if the conditions a
 | :------ | :------: | :------: |
 | `$ProgressPreference -ne 'SilentlyContinue'` | ✅ [*][] | ✅ |
 | `$ProgressPreference -eq 'SilentlyContinue'` | ❌ [*][] | ❌ |
-| `$env:PSWriteLogProgressSilent -as [bool]` | | ❌ |
+| `$env:PSWriteLogProgressSilent -as [bool]` | ❌ | |
 | `$env:PSWriteLogDisableLogging -as [bool]` | | ❌ [**][] |
 
 > ℹ: Since this isn't standard text output, the way I've chosen to log this information is based on what was useful to me.
@@ -97,7 +97,7 @@ We've proxied this function and added a call to `Write-Log`, if the conditions a
 | :------ | :------: | :------: |
 | `$VerbosePreference -ne 'SilentlyContinue'` | ✅ [*][] | ✅ |
 | `$VerbosePreference -eq 'SilentlyContinue'` | ❌ [*][] | ❌ |
-| `$env:PSWriteLogVerboseSilent -as [bool]` | | ❌ |
+| `$env:PSWriteLogVerboseSilent -as [bool]` | ❌ | |
 | `$env:PSWriteLogDisableLogging -as [bool]` | | ❌ [**][] |
 
 # `Write-Warning`
@@ -109,5 +109,5 @@ We've proxied this function and added a call to `Write-Log`, if the conditions a
 | :------ | :------: | :------: |
 | `$WarningPreference -ne 'SilentlyContinue'` | ✅ [*][] | ✅ |
 | `$WarningPreference -eq 'SilentlyContinue'` | ❌ [*][] | ❌ |
-| `$env:PSWriteLogWarningSilent -as [bool]` | | ❌ |
+| `$env:PSWriteLogWarningSilent -as [bool]` | ❌ | |
 | `$env:PSWriteLogDisableLogging -as [bool]` | | ❌ [**][] |
