@@ -86,7 +86,7 @@ We've proxied this function and added a call to `Write-Log`, if the conditions a
 | `$env:PSWriteLogProgressSilent -as [bool]` | | ❌ |
 | `$env:PSWriteLogDisableLogging -as [bool]` | | ❌ [**][] |
 
-> ℹ: Since this isn't standard text output, that is displayed the logging of this information is the closest representation I could come up with.
+> ℹ: Since this isn't standard text output, the way I've chosen to log this information is based on what was useful to me.
 
 # `Write-Verbose`
 
