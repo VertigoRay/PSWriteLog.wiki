@@ -19,7 +19,7 @@ The [`Write-Debug`](https://learn.microsoft.com/en-us/powershell/module/microsof
 We've proxied this function and added a call to `Write-Log`, if the conditions are right ...
 
 | Condition | Writes to Console | Writes to Log |
-| ------ | :------: | :------: |
+| :------ | :------: | :------: |
 | `$DebugPreference -ne 'SilentlyContinue'` | ✅ [*][] | ✅ |
 | `$DebugPreference -eq 'SilentlyContinue'` | ❌ [*][] | ❌ |
 | `$env:PSWriteLogDebugSilent -as [bool]` | ❌ | |
@@ -32,7 +32,7 @@ By default, errors are sent in the error stream to the host program to be displa
 We've proxied this function and added a call to `Write-Log`, if the conditions are right ...
 
 | Condition | Writes to Console | Writes to Log |
-| ------ | :------: | :------: |
+| :------ | :------: | :------: |
 | `$true` *# Default* | ✅ | ✅ |
 | `$env:PSWriteLogErrorSilent -as [bool]` | ❌ | |
 | `$env:PSWriteLogDisableLogging -as [bool]` | | ❌ [**][] |
@@ -43,7 +43,7 @@ The [`Write-Host`](https://learn.microsoft.com/en-us/powershell/module/microsoft
 We've proxied this function and added a call to `Write-Log`, if the conditions are right ...
 
 | Condition | Writes to Console | Writes to Log |
-| ------ | :------: | :------: |
+| :------ | :------: | :------: |
 | `$true` *# Default* | ✅ | ✅ |
 | `$env:PSWriteLogHostSilent -as [bool]` | ❌ | |
 | `$env:PSWriteLogDisableLogging -as [bool]` | | ❌ [**][] |
@@ -54,7 +54,7 @@ The [`Write-Information`](https://learn.microsoft.com/en-us/powershell/module/mi
 We've proxied this function and added a call to `Write-Log`, if the conditions are right ...
 
 | Condition | Writes to Console | Writes to Log |
-| ------ | :------: | :------: |
+| :------ | :------: | :------: |
 | `$InformationPreference -ne 'SilentlyContinue'` | ✅ [*][] | ✅ |
 | `$InformationPreference -eq 'SilentlyContinue'` | ❌ [*][] | ❌ |
 | `$env:PSWriteLogInformationSilent -as [bool]` | ❌ | |
@@ -67,7 +67,7 @@ If `Write-Output` is the last command in the pipeline, the objects are displayed
 We've proxied this function and added a call to `Write-Log`, if the conditions are right ...
 
 | Condition | Writes to Console | Writes to Log |
-| ------ | :------: | :------: |
+| :------ | :------: | :------: |
 | `$true` *# Default* | ✅ | |
 | `$env:PSWriteLogInformationLog -as [bool]` | | ✅ |
 | `$env:PSWriteLogDisableLogging -as [bool]` | | ❌ [**][] |
@@ -80,7 +80,7 @@ The [`Write-Progress`](https://learn.microsoft.com/en-us/powershell/module/micro
 We've proxied this function and added a call to `Write-Log`, if the conditions are right ...
 
 | Condition | Displays on CLI | Writes to Log |
-| ------ | :------: | :------: |
+| :------ | :------: | :------: |
 | `$ProgressPreference -ne 'SilentlyContinue'` | ✅ [*][] | ✅ |
 | `$ProgressPreference -eq 'SilentlyContinue'` | ❌ [*][] | ❌ |
 | `$env:PSWriteLogProgressSilent -as [bool]` | | ❌ |
@@ -94,7 +94,7 @@ The [`Write-Verbose`](https://learn.microsoft.com/en-us/powershell/module/micros
 We've proxied this function and added a call to `Write-Log`, if the conditions are right ...
 
 | Condition | Writes to Console | Writes to Log |
-| ------ | :------: | :------: |
+| :------ | :------: | :------: |
 | `$VerbosePreference -ne 'SilentlyContinue'` | ✅ [*][] | ✅ |
 | `$VerbosePreference -eq 'SilentlyContinue'` | ❌ [*][] | ❌ |
 | `$env:PSWriteLogVerboseSilent -as [bool]` | | ❌ |
@@ -106,7 +106,7 @@ The [`Write-Warning`](https://learn.microsoft.com/en-us/powershell/module/micros
 We've proxied this function and added a call to `Write-Log`, if the conditions are right ...
 
 | Condition | Writes to Console | Writes to Log |
-| ------ | :------: | :------: |
+| :------ | :------: | :------: |
 | `$WarningPreference -ne 'SilentlyContinue'` | ✅ [*][] | ✅ |
 | `$WarningPreference -eq 'SilentlyContinue'` | ❌ [*][] | ❌ |
 | `$env:PSWriteLogWarningSilent -as [bool]` | | ❌ |
