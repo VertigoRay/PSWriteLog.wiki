@@ -6,7 +6,9 @@ So, if you want to see verbose messages, be sure to set `$VerbosePreference` to 
 > ℹ: **Understanding the proxy function tables in the following sections ...**
 > The condition is a valid statement that can just be pasted into a PowerShell CLI to determine if the current state is `$true` or not.
 > If it is true, the other columns tell you how that statement affects that function, if at all.
-> The proxy function can only perform the action in the header of the column if no condition is true that would prevent (❌) it from doing so.
+> The proxy function can only perform the action in the header of the column if:
+> - At lease one condition is `$true` that would grant (✅) the action.
+> - No condition is `$true` that would deny (❌) the action.
 
 [*]: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables?view=powershell-5.1 "Preference Variables"
 [**]: Parameters#disablelogging "Globally Disable Logging"
