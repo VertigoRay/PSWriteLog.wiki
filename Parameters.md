@@ -1,10 +1,10 @@
 The core function is a hidden `Write-Log` function that is called by all the [proxy functions](#proxy-functions) above.
-Since it's a hidden function, you use [`$PSDefaultParameterValues`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_parameters_default_values?view=powershell-5.1) to customize functionality.
+Since it's a hidden function, you need to use environment variables to customize functionality.
 Here's an example of specifying the Log file path and log type globally:
 
 ```powershell
-$PSDefaultParameterValues.Add('Write-Log:FilePath', "${env:SystemRoot}\Logs\MyApp.log")
-$PSDefaultParameterValues.Add('Write-Log:LogType', 'Legacy')
+$env:PSWriteLogFilePath = "${env:SystemRoot}\Logs\MyApp.log"
+$env:PSWriteLogType = 'Legacy'
 ```
 
 # ContinueOnError
@@ -15,7 +15,7 @@ If there's an error writing to the log file, a terminating error will be thrown.
 Unless of course, you've specified this switch.
 
 ```powershell
-$PSDefaultParameterValues.Set_Item('Write-Log:ContinueOnError', $true)
+$env:PSWriteLogContinueOnError = $true
 ```
 
 # DisableLogging
@@ -25,9 +25,9 @@ $PSDefaultParameterValues.Set_Item('Write-Log:ContinueOnError', $true)
 If there's a reason to toggle-off all logging for a bit, this is your mechanism.
 
 ```powershell
-$PSDefaultParameterValues.Set_Item('Write-Log:DisableLogging', $true)
+$env:PSWriteLogDisableLogging = $true
 Get-AllSuperSecretStuff -Verbose
-$PSDefaultParameterValues.Set_Item('Write-Log:DisableLogging', $false)
+$env:PSWriteLogDisableLogging = $null
 ```
 
 # FilePath
@@ -52,7 +52,7 @@ The *default path* is created with this command:
 Change the location by providing the full path to the log file.
 
 ```powershell
-$PSDefaultParameterValues.Set_Item('Write-Log:FilePath', "${env:SystemRoot}\Logs\MyApp.log")
+$env:PSWriteLogFilePath = "${env:SystemRoot}\Logs\MyApp.log"
 ```
 
 # IncludeInvocationHeader
@@ -63,7 +63,7 @@ If you're familiar with `Start-Transcript -IncludeInvocationHeader` then you alr
 It logs some environment information before the next `Write-Log` call.
 
 ```powershell
-$PSDefaultParameterValues.Set_Item('Write-Log:IncludeInvocationHeader', $true)
+$env:PSWriteLogIncludeInvocationHeader = $true
 ```
 
 We set `$env:PSWriteLogIncludedInvocationHeader` to `True` when it's written to ensure it's only done once per session.
@@ -83,7 +83,7 @@ Define the format for log messages.
 Will write messages to a log file in [`CMTrace`](https://learn.microsoft.com/en-us/mem/configmgr/core/support/cmtrace) compatible format, but `Legacy` (plain-text) file format is also available.
 
 ```powershell
-$PSDefaultParameterValues.Set_Item('Write-Log:LogType', 'Legacy')
+$env:PSWriteLogType = 'Legacy'
 ```
 
 # MaxLogFileSizeMB
@@ -96,5 +96,5 @@ Archived logs are renamed from a `.log` extension to a `.lo_` extension.
 If a `.lo_` already exists, it'll be deleted.
 
 ```powershell
-$PSDefaultParameterValues.Set_Item('Write-Log:MaxLogFileSizeMB', 3.14)
+$env:PSWriteLogMaxLogFileSizeMB = 3.14
 ```

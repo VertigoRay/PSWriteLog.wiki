@@ -55,7 +55,7 @@ If you open that file, you can see that the log appears in [CMTrace](https://lea
 
 ```powershell
 #Requires -Modules PSWriteLog
-$PSDefaultParameterValues.Set_Item('Write-Log:FilePath', "${env:SystemRoot}\Logs\foo.log")
+$env:PSWriteLogFilePath = "${env:SystemRoot}\Logs\foo.log"
 Write-Host 'Hello World!'
 ```
 
