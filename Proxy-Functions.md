@@ -91,7 +91,7 @@ We've proxied this function and added a call to `Write-Log`, if the conditions a
 The [`Write-Verbose`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-verbose?view=powershell-5.1) cmdlet writes text to the verbose message stream.
 We've proxied this function and added a call to `Write-Log`, if the conditions are right ...
 
-| Condition | Displays on CLI | Writes to Log |
+| Condition | Writes to Console | Writes to Log |
 | ------ | :------: | :------: |
 | `$VerbosePreference -ne 'SilentlyContinue'` | ✅ [*][] | ✅ |
 | `$VerbosePreference -eq 'SilentlyContinue'` | ❌ [*][] | ❌ |
@@ -103,7 +103,7 @@ We've proxied this function and added a call to `Write-Log`, if the conditions a
 The [`Write-Warning`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-warning?view=powershell-5.1) cmdlet writes a warning message.
 We've proxied this function and added a call to `Write-Log`, if the conditions are right ...
 
-| Condition | Displays on CLI | Writes to Log |
+| Condition | Writes to Console | Writes to Log |
 | ------ | :------: | :------: |
 | `$WarningPreference -ne 'SilentlyContinue'` | ✅ [*][] | ✅ |
 | `$WarningPreference -eq 'SilentlyContinue'` | ❌ [*][] | ❌ |
