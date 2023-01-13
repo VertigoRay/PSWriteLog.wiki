@@ -1,4 +1,4 @@
-The following proxy functions will log anything sent to those proxy functions while keeping the original funtionality of those functions in tact.
+The following [proxy functions](https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.proxycommand?view=powershellsdk-1.1.0) will log anything sent to those proxy functions while keeping the original funtionality of those functions in tact.
 Keep in mind, that some messaging will only be logged if it would have been outputted to the screen.
 This is configured with the [Preference Variables](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables?view=powershell-5.1).
 So, if you want to see verbose messages, be sure to set `$VerbosePreference` to `Continue`.

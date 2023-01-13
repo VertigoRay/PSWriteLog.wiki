@@ -20,7 +20,7 @@ To ensure there are no errors if you share your script with someone that doesn't
 
 PSWriteLog has a private function called `Write-Log` that does all the logging for you.
 It's a private function because we don't want you to use it.
-Instead, we've created [proxy functions](https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.proxycommand?view=powershellsdk-1.1.0) for the `Write-*` functions so you don't have to learn to use a new function.
+Instead, we've created [proxy functions](Proxy-Functions) for the `Write-*` functions so you don't have to learn to use a new function.
 These proxy functions keep the original functionality of the function intact, while also sending the outputted message to the `Write-Log` function.
 By default, `Write-Log` will write messages to a log file in [CMTrace](https://learn.microsoft.com/en-us/mem/configmgr/core/support/cmtrace) compatible format, but Legacy (plain-text) file format is also available.
 To configure *PSWriteLog*, what you need to do is change the default actions of the `Write-Log` parameters.
